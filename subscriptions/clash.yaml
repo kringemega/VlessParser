@@ -5,46 +5,54 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 376ms
+- name: VLESS-1 | 264ms
   type: vless
-  server: 5.42.105.223
+  server: 45.67.215.204
   port: 443
-  uuid: ee77291e-68c9-4eb8-8da0-53fe8350077d
-  network: tcp
-- name: VLESS-2 | 389ms
+  uuid: 5663bd0f-9d67-4cbe-8cfc-4be6d2f7ca6c
+  network: xhttp
+  tls: true
+  servername: mama1472.baklajann.ru
+- name: VLESS-2 | 260ms
   type: vless
-  server: 160.5.217.204
-  port: 80
-  uuid: ecf6424f-b280-46c9-8522-08c814b3fb69
-  network: ws
-- name: VLESS-3 | 377ms
-  type: vless
-  server: 5.42.105.223
+  server: 45.67.215.204
   port: 443
-  uuid: ee77291e-68c9-4eb8-8da0-53fe8350077d
-  network: tcp
-- name: VLESS-4 | 363ms
+  uuid: 5663bd0f-9d67-4cbe-8cfc-4be6d2f7ca6c
+  network: xhttp
+  tls: true
+  servername: mama1472.baklajann.ru
+- name: VLESS-3 | 247ms
   type: vless
-  server: 5.42.105.223
+  server: 45.67.215.204
   port: 443
-  uuid: ee77291e-68c9-4eb8-8da0-53fe8350077d
-  network: tcp
+  uuid: 5663bd0f-9d67-4cbe-8cfc-4be6d2f7ca6c
+  network: xhttp
+  tls: true
+  servername: mama1472.baklajann.ru
+- name: VLESS-4 | 246ms
+  type: vless
+  server: 45.67.215.204
+  port: 443
+  uuid: 5663bd0f-9d67-4cbe-8cfc-4be6d2f7ca6c
+  network: xhttp
+  tls: true
+  servername: mama1472.baklajann.ru
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 376ms
-  - VLESS-2 | 389ms
-  - VLESS-3 | 377ms
-  - VLESS-4 | 363ms
+  - VLESS-1 | 264ms
+  - VLESS-2 | 260ms
+  - VLESS-3 | 247ms
+  - VLESS-4 | 246ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 376ms
-  - VLESS-2 | 389ms
-  - VLESS-3 | 377ms
-  - VLESS-4 | 363ms
+  - VLESS-1 | 264ms
+  - VLESS-2 | 260ms
+  - VLESS-3 | 247ms
+  - VLESS-4 | 246ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
