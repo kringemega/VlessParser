@@ -5,22 +5,46 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 761ms
+- name: VLESS-1 | 852ms
   type: vless
-  server: service.13sub.top
-  port: 2053
-  uuid: 69776f37-933a-40ab-b77b-cf13dd46f6d2
-  network: raw
+  server: 94.141.162.76
+  port: 4443
+  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
+  network: tcp
+- name: VLESS-2 | 655ms
+  type: vless
+  server: 94.141.162.76
+  port: 4443
+  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
+  network: tcp
+- name: VLESS-3 | 762ms
+  type: vless
+  server: 94.141.162.76
+  port: 4443
+  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
+  network: tcp
+- name: VLESS-4 | 1039ms
+  type: vless
+  server: 94.141.162.76
+  port: 4443
+  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
+  network: tcp
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 761ms
+  - VLESS-1 | 852ms
+  - VLESS-2 | 655ms
+  - VLESS-3 | 762ms
+  - VLESS-4 | 1039ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 761ms
+  - VLESS-1 | 852ms
+  - VLESS-2 | 655ms
+  - VLESS-3 | 762ms
+  - VLESS-4 | 1039ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
