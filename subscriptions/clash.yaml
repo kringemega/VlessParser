@@ -5,46 +5,46 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 852ms
+- name: VLESS-1 | 1719ms
   type: vless
-  server: 94.141.162.76
-  port: 4443
-  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
-  network: tcp
-- name: VLESS-2 | 655ms
+  server: 116.206.95.179
+  port: 9443
+  uuid: 611f7695-ade0-48e5-89ff-ba60e8c6f164
+  network: grpc
+- name: VLESS-2 | 392ms
   type: vless
-  server: 94.141.162.76
-  port: 4443
-  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
-  network: tcp
-- name: VLESS-3 | 762ms
+  server: 116.206.95.179
+  port: 9443
+  uuid: 611f7695-ade0-48e5-89ff-ba60e8c6f164
+  network: grpc
+- name: VLESS-3 | 455ms
   type: vless
-  server: 94.141.162.76
-  port: 4443
-  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
-  network: tcp
-- name: VLESS-4 | 1039ms
+  server: 116.206.95.179
+  port: 9443
+  uuid: 611f7695-ade0-48e5-89ff-ba60e8c6f164
+  network: grpc
+- name: VLESS-4 | 1619ms
   type: vless
-  server: 94.141.162.76
-  port: 4443
-  uuid: 8182a5f5-f32c-47de-ac38-010e8681d7cb
-  network: tcp
+  server: 116.206.95.179
+  port: 9443
+  uuid: 611f7695-ade0-48e5-89ff-ba60e8c6f164
+  network: grpc
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 852ms
-  - VLESS-2 | 655ms
-  - VLESS-3 | 762ms
-  - VLESS-4 | 1039ms
+  - VLESS-1 | 1719ms
+  - VLESS-2 | 392ms
+  - VLESS-3 | 455ms
+  - VLESS-4 | 1619ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 852ms
-  - VLESS-2 | 655ms
-  - VLESS-3 | 762ms
-  - VLESS-4 | 1039ms
+  - VLESS-1 | 1719ms
+  - VLESS-2 | 392ms
+  - VLESS-3 | 455ms
+  - VLESS-4 | 1619ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
