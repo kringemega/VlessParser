@@ -5,46 +5,54 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 1041ms
+- name: VLESS-1 | 357ms
   type: vless
-  server: pl.uu.ll0ll.vip
-  port: 2096
-  uuid: 15db5d70-991e-4e23-8e50-876170c0ef73
-  network: grpc
-- name: VLESS-2 | 1004ms
+  server: loirepoint.top
+  port: 443
+  uuid: 170d0174-8791-417e-b823-51509f8713d6
+  network: tcp
+- name: VLESS-2 | 348ms
   type: vless
-  server: pl.uu.ll0ll.vip
-  port: 2096
-  uuid: 15db5d70-991e-4e23-8e50-876170c0ef73
-  network: grpc
-- name: VLESS-3 | 1016ms
+  server: loirepoint.top
+  port: 443
+  uuid: 170d0174-8791-417e-b823-51509f8713d6
+  network: tcp
+- name: VLESS-3 | 342ms
   type: vless
-  server: pl.uu.ll0ll.vip
-  port: 2096
-  uuid: 15db5d70-991e-4e23-8e50-876170c0ef73
-  network: grpc
-- name: VLESS-4 | 1017ms
+  server: loirepoint.top
+  port: 443
+  uuid: 170d0174-8791-417e-b823-51509f8713d6
+  network: tcp
+- name: VLESS-4 | 343ms
   type: vless
-  server: pl.uu.ll0ll.vip
-  port: 2096
-  uuid: 15db5d70-991e-4e23-8e50-876170c0ef73
-  network: grpc
+  server: loirepoint.top
+  port: 443
+  uuid: 170d0174-8791-417e-b823-51509f8713d6
+  network: tcp
+- name: VLESS-5 | 1135ms
+  type: vless
+  server: 161.104.106.226
+  port: 443
+  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
+  network: raw
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 1041ms
-  - VLESS-2 | 1004ms
-  - VLESS-3 | 1016ms
-  - VLESS-4 | 1017ms
+  - VLESS-1 | 357ms
+  - VLESS-2 | 348ms
+  - VLESS-3 | 342ms
+  - VLESS-4 | 343ms
+  - VLESS-5 | 1135ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 1041ms
-  - VLESS-2 | 1004ms
-  - VLESS-3 | 1016ms
-  - VLESS-4 | 1017ms
+  - VLESS-1 | 357ms
+  - VLESS-2 | 348ms
+  - VLESS-3 | 342ms
+  - VLESS-4 | 343ms
+  - VLESS-5 | 1135ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
