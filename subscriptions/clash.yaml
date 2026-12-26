@@ -5,54 +5,76 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 357ms
-  type: vless
-  server: loirepoint.top
-  port: 443
-  uuid: 170d0174-8791-417e-b823-51509f8713d6
-  network: tcp
-- name: VLESS-2 | 348ms
-  type: vless
-  server: loirepoint.top
-  port: 443
-  uuid: 170d0174-8791-417e-b823-51509f8713d6
-  network: tcp
-- name: VLESS-3 | 342ms
-  type: vless
-  server: loirepoint.top
-  port: 443
-  uuid: 170d0174-8791-417e-b823-51509f8713d6
-  network: tcp
-- name: VLESS-4 | 343ms
-  type: vless
-  server: loirepoint.top
-  port: 443
-  uuid: 170d0174-8791-417e-b823-51509f8713d6
-  network: tcp
-- name: VLESS-5 | 1135ms
+- name: VLESS-1 | 916ms
   type: vless
   server: 161.104.106.226
   port: 443
   uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
   network: raw
+- name: VLESS-2 | 899ms
+  type: vless
+  server: 161.104.106.226
+  port: 443
+  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
+  network: raw
+- name: VLESS-3 | 907ms
+  type: vless
+  server: 161.104.106.226
+  port: 443
+  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
+  network: raw
+- name: VLESS-4 | 1132ms
+  type: vless
+  server: 161.104.106.226
+  port: 443
+  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
+  network: raw
+- name: VLESS-5 | 1427ms
+  type: vless
+  server: 141.98.189.36
+  port: 443
+  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
+  network: grpc
+  tls: true
+  servername: tr-grpc.offmode.tech
+- name: VLESS-6 | 1419ms
+  type: vless
+  server: 141.98.189.36
+  port: 443
+  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
+  network: grpc
+  tls: true
+  servername: tr-grpc.offmode.tech
+- name: VLESS-7 | 847ms
+  type: vless
+  server: 141.98.189.36
+  port: 443
+  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
+  network: grpc
+  tls: true
+  servername: tr-grpc.offmode.tech
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 357ms
-  - VLESS-2 | 348ms
-  - VLESS-3 | 342ms
-  - VLESS-4 | 343ms
-  - VLESS-5 | 1135ms
+  - VLESS-1 | 916ms
+  - VLESS-2 | 899ms
+  - VLESS-3 | 907ms
+  - VLESS-4 | 1132ms
+  - VLESS-5 | 1427ms
+  - VLESS-6 | 1419ms
+  - VLESS-7 | 847ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 357ms
-  - VLESS-2 | 348ms
-  - VLESS-3 | 342ms
-  - VLESS-4 | 343ms
-  - VLESS-5 | 1135ms
+  - VLESS-1 | 916ms
+  - VLESS-2 | 899ms
+  - VLESS-3 | 907ms
+  - VLESS-4 | 1132ms
+  - VLESS-5 | 1427ms
+  - VLESS-6 | 1419ms
+  - VLESS-7 | 847ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
