@@ -5,76 +5,38 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 916ms
+- name: VLESS-1 | 486ms
   type: vless
-  server: 161.104.106.226
+  server: 83.166.234.26
   port: 443
-  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
-  network: raw
-- name: VLESS-2 | 899ms
+  uuid: 1b7ee703-fa08-4305-8469-ae3e30e61e44
+  network: tcp
+- name: VLESS-2 | 468ms
   type: vless
-  server: 161.104.106.226
+  server: 83.166.234.26
   port: 443
-  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
-  network: raw
-- name: VLESS-3 | 907ms
+  uuid: 1b7ee703-fa08-4305-8469-ae3e30e61e44
+  network: tcp
+- name: VLESS-3 | 477ms
   type: vless
-  server: 161.104.106.226
+  server: 83.166.234.26
   port: 443
-  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
-  network: raw
-- name: VLESS-4 | 1132ms
-  type: vless
-  server: 161.104.106.226
-  port: 443
-  uuid: 8c5fb9ca-8089-4f8a-b932-1917b02488f5
-  network: raw
-- name: VLESS-5 | 1427ms
-  type: vless
-  server: 141.98.189.36
-  port: 443
-  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
-  network: grpc
-  tls: true
-  servername: tr-grpc.offmode.tech
-- name: VLESS-6 | 1419ms
-  type: vless
-  server: 141.98.189.36
-  port: 443
-  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
-  network: grpc
-  tls: true
-  servername: tr-grpc.offmode.tech
-- name: VLESS-7 | 847ms
-  type: vless
-  server: 141.98.189.36
-  port: 443
-  uuid: 9f47b9cf-6704-4545-9375-1333f66bbce8
-  network: grpc
-  tls: true
-  servername: tr-grpc.offmode.tech
+  uuid: 1b7ee703-fa08-4305-8469-ae3e30e61e44
+  network: tcp
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 916ms
-  - VLESS-2 | 899ms
-  - VLESS-3 | 907ms
-  - VLESS-4 | 1132ms
-  - VLESS-5 | 1427ms
-  - VLESS-6 | 1419ms
-  - VLESS-7 | 847ms
+  - VLESS-1 | 486ms
+  - VLESS-2 | 468ms
+  - VLESS-3 | 477ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 916ms
-  - VLESS-2 | 899ms
-  - VLESS-3 | 907ms
-  - VLESS-4 | 1132ms
-  - VLESS-5 | 1427ms
-  - VLESS-6 | 1419ms
-  - VLESS-7 | 847ms
+  - VLESS-1 | 486ms
+  - VLESS-2 | 468ms
+  - VLESS-3 | 477ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
