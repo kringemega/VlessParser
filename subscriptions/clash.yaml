@@ -5,34 +5,46 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 528ms
+- name: VLESS-1 | 3964ms
   type: vless
-  server: 188.225.62.37
-  port: 443
-  uuid: f1cdc512-1061-4f94-86f7-cac1870f5b9b
-  network: grpc
-  tls: true
-  servername: xcterm.com
-- name: VLESS-2 | 517ms
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+- name: VLESS-2 | 610ms
   type: vless
-  server: 188.225.62.37
-  port: 443
-  uuid: f1cdc512-1061-4f94-86f7-cac1870f5b9b
-  network: grpc
-  tls: true
-  servername: xcterm.com
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+- name: VLESS-3 | 1111ms
+  type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+- name: VLESS-4 | 1539ms
+  type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 528ms
-  - VLESS-2 | 517ms
+  - VLESS-1 | 3964ms
+  - VLESS-2 | 610ms
+  - VLESS-3 | 1111ms
+  - VLESS-4 | 1539ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 528ms
-  - VLESS-2 | 517ms
+  - VLESS-1 | 3964ms
+  - VLESS-2 | 610ms
+  - VLESS-3 | 1111ms
+  - VLESS-4 | 1539ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
