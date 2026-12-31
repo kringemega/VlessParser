@@ -5,46 +5,52 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: VLESS-1 | 3964ms
+- name: VLESS-1 | 662ms
   type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-- name: VLESS-2 | 610ms
+  server: 81.163.26.47
+  port: 443
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  network: ws
+  tls: true
+  servername: ro.node.aleque-cdn.net
+- name: VLESS-2 | 1300ms
   type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-- name: VLESS-3 | 1111ms
+  server: 81.163.26.47
+  port: 443
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  network: ws
+  tls: true
+  servername: ro.node.aleque-cdn.net
+- name: VLESS-3 | 1313ms
   type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-- name: VLESS-4 | 1539ms
+  server: 81.163.26.47
+  port: 443
+  uuid: bbc9327b-666a-42c2-b6df-0e41f4ca2322
+  network: ws
+  tls: true
+  servername: ro.node.aleque-cdn.net
+- name: VLESS-4 | 867ms
   type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
+  server: 95.163.211.245
+  port: 80
+  uuid: 42c9a9fb-e628-4c33-804a-f97cb022fd80
+  network: ws
 proxy-groups:
 - name: PROXY
   type: select
   proxies:
   - Auto-Select
-  - VLESS-1 | 3964ms
-  - VLESS-2 | 610ms
-  - VLESS-3 | 1111ms
-  - VLESS-4 | 1539ms
+  - VLESS-1 | 662ms
+  - VLESS-2 | 1300ms
+  - VLESS-3 | 1313ms
+  - VLESS-4 | 867ms
 - name: Auto-Select
   type: url-test
   proxies:
-  - VLESS-1 | 3964ms
-  - VLESS-2 | 610ms
-  - VLESS-3 | 1111ms
-  - VLESS-4 | 1539ms
+  - VLESS-1 | 662ms
+  - VLESS-2 | 1300ms
+  - VLESS-3 | 1313ms
+  - VLESS-4 | 867ms
   url: https://www.google.com/generate_204
   interval: 300
 rules:
