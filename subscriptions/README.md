@@ -1,7 +1,7 @@
 # V2Ray Tester Pro - Subscription Files
 
-**Last Updated:** 2027-01-01 03:34
-**Total Nodes:** 35
+**Last Updated:** 2027-01-01 12:16
+**Total Nodes:** 9
 
 ## 📥 Quick Import
 
